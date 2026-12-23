@@ -1,0 +1,112 @@
+{
+  "version": 2,
+  "parts": [
+    "parts/arduino-uno.json",
+    "parts/arduino-nano.json",
+    "parts/esp32-devkit.json",
+    "parts/esp8266-nodemcu.json",
+    "parts/rp2040-pico.json",
+    "parts/stm32-bluepill.json",
+    "parts/ssd1306-oled.json",
+    "parts/lcd-1602-i2c.json",
+    "parts/rgb-led-pcb.json",
+    "parts/neopixel-stick.json",
+    "parts/seven-seg-tm1637.json",
+    "parts/dht22-sensor.json",
+    "parts/hcsr04-ultrasonic.json",
+    "parts/bmp280-barometer.json",
+    "parts/mpu6050-imu.json",
+    "parts/sg90-servo.json",
+    "parts/relay-5v.json",
+    "parts/piezo-buzzer.json",
+    "parts/microsd-spi.json"
+  ],
+  "presets": [
+    {
+      "id": "uno-oled-rgb",
+      "name": "Arduino Uno + OLED + RGB LED (Valid)",
+      "description": "Correctly wired ATmega328P driving a 128x64 I2C OLED and RGB LED PCB.",
+      "boards": [
+        { "partId": "arduino-uno", "instanceId": "mcu-1", "position": [-5.2, 0, 0] },
+        { "partId": "ssd1306-oled", "instanceId": "oled-1", "position": [3.2, 0, -2.2] },
+        { "partId": "rgb-led-pcb", "instanceId": "rgb-1", "position": [3.2, 0, 2.2] }
+      ],
+      "wires": [
+        { "from": ["mcu-1", "5V"], "to": ["oled-1", "VCC"] },
+        { "from": ["mcu-1", "GND1"], "to": ["oled-1", "GND"] },
+        { "from": ["mcu-1", "A5"], "to": ["oled-1", "SCL"] },
+        { "from": ["mcu-1", "A4"], "to": ["oled-1", "SDA"] },
+        { "from": ["mcu-1", "GND2"], "to": ["rgb-1", "GND"] },
+        { "from": ["mcu-1", "D9"], "to": ["rgb-1", "R"] },
+        { "from": ["mcu-1", "D10"], "to": ["rgb-1", "G"] },
+        { "from": ["mcu-1", "D11"], "to": ["rgb-1", "B"] }
+      ]
+    },
+    {
+      "id": "nano-servo-ultrasonic",
+      "name": "Arduino Nano + 1602 LCD + Servo + Ultrasonic (Valid)",
+      "description": "ATmega328P Nano running AVR8js with HC-SR04 distance sensor, SG90 sweeping servo, and 16x2 I2C LCD.",
+      "boards": [
+        { "partId": "arduino-nano", "instanceId": "nano-1", "position": [-5.5, 0, 0] },
+        { "partId": "lcd-1602-i2c", "instanceId": "lcd-1", "position": [3.5, 0, -2.8] },
+        { "partId": "hcsr04-ultrasonic", "instanceId": "sonar-1", "position": [-1.0, 0, 3.8] },
+        { "partId": "sg90-servo", "instanceId": "servo-1", "position": [4.6, 0, 3.2] }
+      ],
+      "wires": [
+        { "from": ["nano-1", "5V"], "to": ["lcd-1", "VCC"] },
+        { "from": ["nano-1", "GND1"], "to": ["lcd-1", "GND"] },
+        { "from": ["nano-1", "A4"], "to": ["lcd-1", "SDA"] },
+        { "from": ["nano-1", "A5"], "to": ["lcd-1", "SCL"] },
+        { "from": ["nano-1", "5V"], "to": ["sonar-1", "VCC"] },
+        { "from": ["nano-1", "GND2"], "to": ["sonar-1", "GND"] },
+        { "from": ["nano-1", "D7"], "to": ["sonar-1", "TRIG"] },
+        { "from": ["nano-1", "D8"], "to": ["sonar-1", "ECHO"] },
+        { "from": ["nano-1", "5V"], "to": ["servo-1", "VCC"] },
+        { "from": ["nano-1", "GND1"], "to": ["servo-1", "GND"] },
+        { "from": ["nano-1", "D9"], "to": ["servo-1", "PWM"] }
+      ]
+    },
+    {
+      "id": "pico-neopixel-imu",
+      "name": "RP2040 Pico + NeoPixel + MPU6050 + BMP280 (Valid)",
+      "description": "3.3V Raspberry Pi Pico wired to WS2812B 8-LED stick and dual I2C telemetry sensors.",
+      "boards": [
+        { "partId": "rp2040-pico", "instanceId": "pico-1", "position": [-5.2, 0, 0] },
+        { "partId": "neopixel-stick", "instanceId": "neo-1", "position": [2.8, 0, -2.8] },
+        { "partId": "mpu6050-imu", "instanceId": "imu-1", "position": [1.8, 0, 1.8] },
+        { "partId": "bmp280-barometer", "instanceId": "bmp-1", "position": [5.6, 0, 1.8] }
+      ],
+      "wires": [
+        { "from": ["pico-1", "VBUS"], "to": ["neo-1", "VCC"] },
+        { "from": ["pico-1", "GND1"], "to": ["neo-1", "GND"] },
+        { "from": ["pico-1", "GP6"], "to": ["neo-1", "DIN"] },
+        { "from": ["pico-1", "3V3"], "to": ["imu-1", "VCC"] },
+        { "from": ["pico-1", "GND2"], "to": ["imu-1", "GND"] },
+        { "from": ["pico-1", "GP4"], "to": ["imu-1", "SDA"] },
+        { "from": ["pico-1", "GP5"], "to": ["imu-1", "SCL"] },
+        { "from": ["pico-1", "3V3"], "to": ["bmp-1", "VCC"] },
+        { "from": ["pico-1", "GND2"], "to": ["bmp-1", "GND"] },
+        { "from": ["pico-1", "GP4"], "to": ["bmp-1", "SDA"] },
+        { "from": ["pico-1", "GP5"], "to": ["bmp-1", "SCL"] }
+      ]
+    },
+    {
+      "id": "esp32-dht-oled",
+      "name": "ESP32 + DHT22 + OLED (Faulty Demo)",
+      "description": "Demonstrates netlist protection: OLED is missing GND while DHT22 is validly wired.",
+      "boards": [
+        { "partId": "esp32-devkit", "instanceId": "mcu-1", "position": [-4.8, 0, 0] },
+        { "partId": "ssd1306-oled", "instanceId": "oled-1", "position": [3.0, 0, -2.0] },
+        { "partId": "dht22-sensor", "instanceId": "dht-1", "position": [3.0, 0, 2.0] }
+      ],
+      "wires": [
+        { "from": ["mcu-1", "3V3"], "to": ["oled-1", "VCC"] },
+        { "from": ["mcu-1", "GPIO22"], "to": ["oled-1", "SCL"] },
+        { "from": ["mcu-1", "GPIO21"], "to": ["oled-1", "SDA"] },
+        { "from": ["mcu-1", "VIN"], "to": ["dht-1", "VCC"] },
+        { "from": ["mcu-1", "GND2"], "to": ["dht-1", "GND"] },
+        { "from": ["mcu-1", "GPIO4"], "to": ["dht-1", "DATA"] }
+      ]
+    }
+  ]
+}

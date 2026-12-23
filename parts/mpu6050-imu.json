@@ -1,0 +1,29 @@
+{
+  "id": "mpu6050-imu",
+  "name": "MPU6050 6-Axis IMU PCB",
+  "subtitle": "3-Axis Gyro + Accelerometer · I2C 0x68",
+  "category": "pcb",
+  "group": "sensor",
+  "dimensionsMm": [21.0, 16.0, 1.6],
+  "pcbColor": "#0c426e",
+  "silkscreen": {
+    "title": "MPU-6050 GY-521",
+    "chipLabel": "6-DOF IMU · X/Y/Z",
+    "backNote": "I2C 0x68 · 3.3V-5V REGULATED"
+  },
+  "peripheral": {
+    "type": "mpu6050",
+    "requires": ["VCC", "GND", "SCL", "SDA"]
+  },
+  "hardware": [
+    { "type": "smd-ic", "label": "MPU6050", "posMm": [0, -2.0], "sizeMm": [4.5, 4.5, 1.2] },
+    { "type": "vreg", "label": "662K 3V3", "posMm": [-6, -2.0], "sizeMm": [3.2, 2.2, 1.1] },
+    { "type": "smd-led", "label": "PWR", "posMm": [6, -2.0], "sizeMm": [2.2, 1.4, 0.9] }
+  ],
+  "pins": [
+    { "id": "VCC", "label": "VCC", "role": "PWR_IN", "voltage": [3.0, 5.5], "posMm": [-3.81, 5.6] },
+    { "id": "GND", "label": "GND", "role": "GND", "posMm": [-1.27, 5.6] },
+    { "id": "SCL", "label": "SCL", "role": "I2C_SCL", "maxV": 5.5, "posMm": [1.27, 5.6] },
+    { "id": "SDA", "label": "SDA", "role": "I2C_SDA", "maxV": 5.5, "posMm": [3.81, 5.6] }
+  ]
+}

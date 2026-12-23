@@ -1,0 +1,25 @@
+{
+  "id": "piezo-buzzer",
+  "name": "Piezo Buzzer PCB",
+  "subtitle": "Passive Sounder · PWM Tone",
+  "category": "pcb",
+  "group": "actuator",
+  "dimensionsMm": [24.0, 20.0, 1.6],
+  "pcbColor": "#144835",
+  "silkscreen": {
+    "title": "PIEZO BUZZER",
+    "chipLabel": "PASSIVE 5V",
+    "backNote": "PWM AUDIO · SIG + GND"
+  },
+  "peripheral": {
+    "type": "buzzer",
+    "requires": ["GND", "SIG"]
+  },
+  "hardware": [
+    { "type": "piezo-can", "label": "Piezo 12mm", "posMm": [0, -2.0], "sizeMm": [12.0, 12.0, 6.5] }
+  ],
+  "pins": [
+    { "id": "GND", "label": "-", "role": "GND", "posMm": [-2.54, 7.6] },
+    { "id": "SIG", "label": "S", "role": "SIG_IN", "maxV": 5.5, "posMm": [2.54, 7.6] }
+  ]
+}

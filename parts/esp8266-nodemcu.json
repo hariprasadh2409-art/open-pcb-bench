@@ -1,0 +1,43 @@
+{
+  "id": "esp8266-nodemcu",
+  "name": "NodeMCU ESP8266",
+  "subtitle": "ESP-12E · 80 MHz Wi-Fi · 3.3V Logic",
+  "category": "mcu",
+  "group": "mcu",
+  "logicVoltage": 3.3,
+  "dimensionsMm": [58.0, 31.0, 1.6],
+  "pcbColor": "#171c26",
+  "silkscreen": {
+    "title": "NODEMCU V3 ESP8266",
+    "chipLabel": "ESP-12E",
+    "backNote": "3.3V GPIO · INTEGRATED WIFI PCB ANTENNA"
+  },
+  "mcu": {
+    "arch": "xtensa-lx106",
+    "clockHz": 80000000,
+    "avr8jsSupported": false
+  },
+  "hardware": [
+    { "type": "rf-shield", "label": "ESP-12E", "posMm": [13, 0], "sizeMm": [16, 16, 3.0] },
+    { "type": "usb-c", "label": "MICRO-USB", "posMm": [-24, 0], "sizeMm": [8, 8.5, 3.2] },
+    { "type": "vreg", "label": "AMS1117-3.3", "posMm": [-12, -5], "sizeMm": [6.5, 4.5, 2.0] },
+    { "type": "smd-ic", "label": "CH340G", "posMm": [-12, 4], "sizeMm": [6, 5, 1.3] },
+    { "type": "tact-button", "label": "FLASH", "posMm": [-20, 9], "sizeMm": [4.5, 3.5, 2.0] },
+    { "type": "tact-button", "label": "RST", "posMm": [-20, -9], "sizeMm": [4.5, 3.5, 2.0] }
+  ],
+  "pins": [
+    { "id": "3V3", "label": "3V3", "role": "PWR_OUT", "voltageOut": 3.3, "posMm": [17.78, 12.7] },
+    { "id": "GND1", "label": "GND", "role": "GND", "posMm": [15.24, 12.7] },
+    { "id": "D1", "label": "D1/SCL", "role": "GPIO", "capabilities": ["GPIO", "I2C_SCL", "PWM"], "maxV": 3.6, "posMm": [7.62, 12.7] },
+    { "id": "D2", "label": "D2/SDA", "role": "GPIO", "capabilities": ["GPIO", "I2C_SDA", "PWM"], "maxV": 3.6, "posMm": [5.08, 12.7] },
+    { "id": "D3", "label": "D3/G0", "role": "GPIO", "capabilities": ["GPIO", "PWM"], "maxV": 3.6, "posMm": [2.54, 12.7] },
+    { "id": "D4", "label": "D4/G2", "role": "GPIO", "capabilities": ["GPIO", "PWM"], "maxV": 3.6, "posMm": [0.0, 12.7] },
+    { "id": "D5", "label": "D5/SCK", "role": "GPIO", "capabilities": ["GPIO", "SPI_SCK", "PWM"], "maxV": 3.6, "posMm": [-5.08, 12.7] },
+    { "id": "D6", "label": "D6/MISO", "role": "GPIO", "capabilities": ["GPIO", "SPI_MISO", "PWM"], "maxV": 3.6, "posMm": [-7.62, 12.7] },
+    { "id": "D7", "label": "D7/MOSI", "role": "GPIO", "capabilities": ["GPIO", "SPI_MOSI", "PWM"], "maxV": 3.6, "posMm": [-10.16, 12.7] },
+    { "id": "D8", "label": "D8/CS", "role": "GPIO", "capabilities": ["GPIO", "SPI_CS", "PWM"], "maxV": 3.6, "posMm": [-12.7, 12.7] },
+    { "id": "VIN", "label": "VIN 5V", "role": "PWR_OUT", "voltageOut": 5.0, "posMm": [-15.24, -12.7] },
+    { "id": "GND2", "label": "GND", "role": "GND", "posMm": [-12.7, -12.7] },
+    { "id": "A0", "label": "A0", "role": "GPIO", "capabilities": ["GPIO", "ADC"], "maxV": 3.3, "posMm": [15.24, -12.7] }
+  ]
+}

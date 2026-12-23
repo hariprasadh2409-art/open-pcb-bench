@@ -1,0 +1,45 @@
+{
+  "id": "rp2040-pico",
+  "name": "Raspberry Pi Pico",
+  "subtitle": "RP2040 · Dual Cortex-M0+ · 3.3V Logic",
+  "category": "mcu",
+  "logicVoltage": 3.3,
+  "dimensionsMm": [51.0, 21.0, 1.2],
+  "pcbColor": "#0c6b3a",
+  "silkscreen": {
+    "title": "RASPBERRY PI PICO",
+    "chipLabel": "RP2040",
+    "backNote": "DUAL ARM CORTEX-M0+ · PIO · 3.3V GPIO"
+  },
+  "mcu": {
+    "arch": "arm-rp2040",
+    "clockHz": 133000000,
+    "avr8jsSupported": false
+  },
+  "hardware": [
+    { "type": "smd-ic", "label": "RP2040", "posMm": [0, 0], "sizeMm": [7, 7, 1.1] },
+    { "type": "usb-c", "label": "MICRO-USB", "posMm": [-21, 0], "sizeMm": [7.5, 8, 3.0] },
+    { "type": "tact-button", "label": "BOOTSEL", "posMm": [-12, 3], "sizeMm": [4.5, 3.5, 2.0] },
+    { "type": "crystal", "label": "12 MHz", "posMm": [9, 0], "sizeMm": [4.5, 3.0, 1.2] }
+  ],
+  "pins": [
+    { "id": "GP0", "label": "GP0/TX0", "role": "GPIO", "capabilities": ["GPIO", "UART_TX", "I2C_SDA", "PWM"], "maxV": 3.6, "posMm": [-20.32, 8.8] },
+    { "id": "GP1", "label": "GP1/RX0", "role": "GPIO", "capabilities": ["GPIO", "UART_RX", "I2C_SCL", "PWM"], "maxV": 3.6, "posMm": [-17.78, 8.8] },
+    { "id": "GND1", "label": "GND", "role": "GND", "posMm": [-15.24, 8.8] },
+    { "id": "GP2", "label": "GP2/SCK", "role": "GPIO", "capabilities": ["GPIO", "I2C_SDA", "SPI_SCK", "PWM"], "maxV": 3.6, "posMm": [-12.7, 8.8] },
+    { "id": "GP3", "label": "GP3/MOSI", "role": "GPIO", "capabilities": ["GPIO", "I2C_SCL", "SPI_MOSI", "PWM"], "maxV": 3.6, "posMm": [-10.16, 8.8] },
+    { "id": "GP4", "label": "GP4/SDA", "role": "GPIO", "capabilities": ["GPIO", "I2C_SDA", "SPI_MISO", "PWM"], "maxV": 3.6, "posMm": [-7.62, 8.8] },
+    { "id": "GP5", "label": "GP5/SCL", "role": "GPIO", "capabilities": ["GPIO", "I2C_SCL", "SPI_CS", "PWM"], "maxV": 3.6, "posMm": [-5.08, 8.8] },
+    { "id": "GP6", "label": "GP6", "role": "GPIO", "capabilities": ["GPIO", "PWM"], "maxV": 3.6, "posMm": [-2.54, 8.8] },
+    { "id": "GP7", "label": "GP7", "role": "GPIO", "capabilities": ["GPIO", "PWM"], "maxV": 3.6, "posMm": [0.0, 8.8] },
+    { "id": "GP8", "label": "GP8", "role": "GPIO", "capabilities": ["GPIO", "PWM"], "maxV": 3.6, "posMm": [2.54, 8.8] },
+    { "id": "GP9", "label": "GP9", "role": "GPIO", "capabilities": ["GPIO", "PWM"], "maxV": 3.6, "posMm": [5.08, 8.8] },
+
+    { "id": "VBUS", "label": "VBUS 5V", "role": "PWR_OUT", "voltageOut": 5.0, "posMm": [-20.32, -8.8] },
+    { "id": "GND2", "label": "GND", "role": "GND", "posMm": [-15.24, -8.8] },
+    { "id": "3V3", "label": "3V3 OUT", "role": "PWR_OUT", "voltageOut": 3.3, "posMm": [-10.16, -8.8] },
+    { "id": "GP26", "label": "GP26/A0", "role": "GPIO", "capabilities": ["GPIO", "ADC", "PWM"], "maxV": 3.6, "posMm": [-2.54, -8.8] },
+    { "id": "GP27", "label": "GP27/A1", "role": "GPIO", "capabilities": ["GPIO", "ADC", "PWM"], "maxV": 3.6, "posMm": [0.0, -8.8] },
+    { "id": "GP28", "label": "GP28/A2", "role": "GPIO", "capabilities": ["GPIO", "ADC", "PWM"], "maxV": 3.6, "posMm": [2.54, -8.8] }
+  ]
+}

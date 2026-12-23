@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Open PCB Bench · 3D Microcontroller &amp; PCB Workbench</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <meta name="theme-color" content="#031b57" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://esm.sh/three@0.170.0",
+        "three/examples/jsm/": "https://esm.sh/three@0.170.0/examples/jsm/",
+        "avr8js": "https://esm.sh/avr8js@0.21.1"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-title">OPEN PCB BENCH</span>
+        <span class="badge">HP INDUSTRIES</span>
+        <button id="btn-replay-intro" title="Replay HP Industries Intro" style="padding:2px 7px; font-size:10px;">Intro</button>
+      </div>
+
+      <div class="toolbar-group">
+        <select id="preset-select" title="Load circuit preset"></select>
+        <button id="btn-load-preset">Load Preset</button>
+        <button id="btn-clear-bench" class="danger">Clear</button>
+      </div>
+
+      <div class="toolbar-group">
+        <button id="btn-mode-blueprint" class="active">Blueprint</button>
+        <button id="btn-mode-realistic">Realistic</button>
+        <div class="divider"></div>
+        <label class="slider-wrap" title="Separate hardware layers along the Z/Y axis">
+          Explode
+          <input id="explode-slider" type="range" min="0" max="100" value="0" />
+          <span id="explode-value">0%</span>
+        </label>
+        <button id="btn-flip-board" title="Flip selected board 180 degrees">Flip Board</button>
+        <button id="btn-remove-board" class="danger" title="Remove selected board">Delete Board</button>
+      </div>
+
+      <div class="toolbar-group">
+        <button id="btn-sim-toggle" class="primary">Pause Sim</button>
+        <button id="btn-sim-reset">Reset MCU</button>
+        <button id="btn-sound-toggle">Sound: Off</button>
+        <button id="btn-open-import" class="primary">+ Import Part</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <aside class="sidebar">
+        <div class="panel-section">
+          <h2 class="section-title">
+            <span>Hardware Database</span>
+            <span id="db-count-badge" class="badge">0 parts</span>
+          </h2>
+          <input id="part-search" type="text" placeholder="Search MCUs, sensors, PCBs..." style="width:100%; margin-bottom:8px;" />
+          <div id="category-tabs" class="category-tabs">
+            <button type="button" class="cat-tab active" data-group="all">All</button>
+            <button type="button" class="cat-tab" data-group="mcu">MCUs</button>
+            <button type="button" class="cat-tab" data-group="display">Displays</button>
+            <button type="button" class="cat-tab" data-group="sensor">Sensors</button>
+            <button type="button" class="cat-tab" data-group="actuator">Actuators</button>
+            <button type="button" class="cat-tab" data-group="storage">Storage</button>
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <h2 class="section-title">Microcontrollers</h2>
+          <div id="mcu-catalog" class="part-list"></div>
+        </div>
+
+        <div class="panel-section">
+          <h2 class="section-title">PCBs &amp; Peripherals</h2>
+          <div id="pcb-catalog" class="part-list"></div>
+        </div>
+
+        <div class="panel-section">
+          <h2 class="section-title">AVR8js Firmware (Uno)</h2>
+          <div style="display:flex; flex-direction:column; gap:6px;">
+            <select id="avr-program-select">
+              <option value="rgb-chaser">RGB Chaser + UART (D9/D10/D11/D13)</option>
+              <option value="blink-d13">Blink D13 + D9 + UART</option>
+            </select>
+            <label style="font-size:11px; color:var(--muted);">
+              Or load compiled Intel <code>.hex</code>:
+              <input id="hex-file-input" type="file" accept=".hex,.txt" style="margin-top:4px; width:100%;" />
+            </label>
+          </div>
+        </div>
+      </aside>
+
+      <section class="viewport-wrap">
+        <canvas id="bench-canvas"></canvas>
+        <div id="hud-pill" class="hud-pill">
+          Click a pin to start wiring · Drag a board to move · Orbit with right/left drag
+        </div>
+        <div class="hud-bottom">
+          Scroll: Zoom · Left-drag empty space: Orbit · Right-drag: Pan · Click pin → pin: Wire · Del: Delete selected wire
+        </div>
+        <div id="pin-tooltip" class="pin-tooltip"></div>
+      </section>
+
+      <aside class="sidebar right">
+        <div class="panel-section">
+          <h2 class="section-title">
+            <span>Output Gate</span>
+            <span id="wire-count-badge" class="badge">0 wires</span>
+          </h2>
+          <div id="gate-banner" class="gate-banner idle">WAITING FOR CIRCUIT</div>
+          <div id="global-faults"></div>
+          <div id="pcb-status-list"></div>
+        </div>
+
+        <div class="panel-section">
+          <h2 class="section-title">Sensor Telemetry</h2>
+          <div id="telemetry-list" style="font-size:12px; color:var(--muted);">
+            No active sensors wired.
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <h2 class="section-title">
+            <span>Connections</span>
+            <button id="btn-clear-wires" style="padding:2px 6px; font-size:10px;">Clear Wires</button>
+          </h2>
+          <div id="wires-list"></div>
+        </div>
+
+        <div class="panel-section">
+          <h2 class="section-title">
+            <span>Serial Monitor</span>
+            <button id="btn-clear-serial" style="padding:2px 6px; font-size:10px;">Clear</button>
+          </h2>
+          <div id="serial-box" class="serial-box"></div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Custom Part / GLB Importer Modal -->
+  <div id="import-modal" class="modal-backdrop">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3 style="margin:0; font-family:var(--font-mono); color:var(--accent-bright);">
+          Import Custom Microcontroller or PCB Manifest
+        </h3>
+        <button id="btn-close-import">Close</button>
+      </div>
+      <div style="font-size:12px; color:var(--muted);">
+        Load any custom board JSON manifest and optionally attach a KiCad/Blender <code>.glb</code> or <code>.gltf</code> 3D model.
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <label style="font-size:11px; color:var(--muted);">
+          JSON Manifest File:
+          <input id="import-json-file" type="file" accept=".json" />
+        </label>
+        <label style="font-size:11px; color:var(--muted);">
+          Optional 3D Model (.glb/.gltf):
+          <input id="import-glb-file" type="file" accept=".glb,.gltf" />
+        </label>
+      </div>
+      <textarea id="import-json-text"></textarea>
+      <div id="import-error" style="color:#fda4af; font-size:12px;"></div>
+      <div class="modal-footer">
+        <button id="btn-import-submit" class="primary">Register &amp; Add to Bench</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HP INDUSTRIES Cinematic Intro Overlay -->
+  <div id="intro-overlay" class="intro-overlay" role="dialog" aria-label="HP Industries Intro">
+    <div class="intro-grid"></div>
+    <div class="intro-scanline"></div>
+    <div class="intro-frame">
+      <svg class="intro-traces" viewBox="0 0 800 320" fill="none" aria-hidden="true">
+        <path class="trace-path" d="M40 160 H180 L220 120 H340" />
+        <path class="trace-path delay-1" d="M760 160 H620 L580 200 H460" />
+        <path class="trace-path delay-2" d="M120 60 H250 L285 95 H515 L550 60 H680" />
+        <path class="trace-path delay-2" d="M120 260 H250 L285 225 H515 L550 260 H680" />
+        <circle class="trace-node" cx="40" cy="160" r="4" />
+        <circle class="trace-node" cx="760" cy="160" r="4" />
+        <circle class="trace-node" cx="120" cy="60" r="3.5" />
+        <circle class="trace-node" cx="680" cy="60" r="3.5" />
+        <circle class="trace-node" cx="120" cy="260" r="3.5" />
+        <circle class="trace-node" cx="680" cy="260" r="3.5" />
+      </svg>
+
+      <div class="intro-kicker">PRECISION HARDWARE SIMULATION ARCHITECTURE</div>
+      <div class="intro-presented">PRESENTED BY</div>
+      <h1 class="intro-logo">
+        <span class="hp-badge">HP</span>
+        <span class="hp-word">INDUSTRIES</span>
+      </h1>
+      <div class="intro-sub">OPEN PCB BENCH &middot; 3D MICROCONTROLLER &amp; NETLIST ENGINE</div>
+
+      <div class="intro-bar-wrap">
+        <div id="intro-progress-bar" class="intro-bar-fill"></div>
+      </div>
+      <div id="intro-status" class="intro-status">INITIALIZING 3D BLUEPRINT KERNEL...</div>
+    </div>
+
+    <button id="btn-skip-intro" class="intro-skip">Skip Intro &rarr;</button>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

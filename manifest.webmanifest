@@ -1,0 +1,16 @@
+{
+  "name": "Open PCB Bench — HP Industries",
+  "short_name": "Open PCB Bench",
+  "description": "Open-source 3D microcontroller and PCB workbench with blueprint exploded inspection and strict netlist validation.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#031b57",
+  "theme_color": "#031b57",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

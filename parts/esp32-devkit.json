@@ -1,0 +1,52 @@
+{
+  "id": "esp32-devkit",
+  "name": "ESP32 DevKit V1",
+  "subtitle": "ESP32-WROOM-32 · 3.3V Logic · Wi-Fi/BLE",
+  "category": "mcu",
+  "logicVoltage": 3.3,
+  "dimensionsMm": [54.4, 27.9, 1.6],
+  "pcbColor": "#1d222b",
+  "silkscreen": {
+    "title": "ESP32 DEVKIT V1",
+    "chipLabel": "ESP-WROOM-32",
+    "backNote": "3.3V GPIO ONLY · DO NOT APPLY 5V TO GPIO"
+  },
+  "mcu": {
+    "arch": "xtensa-esp32",
+    "clockHz": 240000000,
+    "avr8jsSupported": false
+  },
+  "hardware": [
+    { "type": "rf-shield", "label": "ESP-WROOM-32", "posMm": [11, 0], "sizeMm": [18, 18, 3.2] },
+    { "type": "usb-c", "label": "USB", "posMm": [-23, 0], "sizeMm": [8, 9, 3.5] },
+    { "type": "smd-ic", "label": "CP2102", "posMm": [-12, 0], "sizeMm": [5, 5, 1.2] },
+    { "type": "tact-button", "label": "EN", "posMm": [-19, -8], "sizeMm": [4.5, 3.5, 2.2] },
+    { "type": "tact-button", "label": "BOOT", "posMm": [-19, 8], "sizeMm": [4.5, 3.5, 2.2] }
+  ],
+  "pins": [
+    { "id": "3V3", "label": "3V3", "role": "PWR_OUT", "voltageOut": 3.3, "posMm": [20.32, 11.5] },
+    { "id": "GND1", "label": "GND", "role": "GND", "posMm": [17.78, 11.5] },
+    { "id": "GPIO15", "label": "G15", "role": "GPIO", "capabilities": ["GPIO", "PWM"], "maxV": 3.6, "posMm": [15.24, 11.5] },
+    { "id": "GPIO2", "label": "G2", "role": "GPIO", "capabilities": ["GPIO", "PWM", "ADC"], "maxV": 3.6, "posMm": [12.7, 11.5] },
+    { "id": "GPIO4", "label": "G4", "role": "GPIO", "capabilities": ["GPIO", "PWM", "ADC"], "maxV": 3.6, "posMm": [10.16, 11.5] },
+    { "id": "RX2", "label": "RX2/G16", "role": "GPIO", "capabilities": ["GPIO", "UART_RX"], "maxV": 3.6, "posMm": [7.62, 11.5] },
+    { "id": "TX2", "label": "TX2/G17", "role": "GPIO", "capabilities": ["GPIO", "UART_TX"], "maxV": 3.6, "posMm": [5.08, 11.5] },
+    { "id": "GPIO5", "label": "G5/CS", "role": "GPIO", "capabilities": ["GPIO", "PWM", "SPI_CS"], "maxV": 3.6, "posMm": [2.54, 11.5] },
+    { "id": "GPIO18", "label": "G18/SCK", "role": "GPIO", "capabilities": ["GPIO", "PWM", "SPI_SCK"], "maxV": 3.6, "posMm": [0.0, 11.5] },
+    { "id": "GPIO19", "label": "G19/MISO", "role": "GPIO", "capabilities": ["GPIO", "PWM", "SPI_MISO"], "maxV": 3.6, "posMm": [-2.54, 11.5] },
+    { "id": "GPIO21", "label": "G21/SDA", "role": "GPIO", "capabilities": ["GPIO", "I2C_SDA", "PWM"], "maxV": 3.6, "posMm": [-5.08, 11.5] },
+    { "id": "GPIO22", "label": "G22/SCL", "role": "GPIO", "capabilities": ["GPIO", "I2C_SCL", "PWM"], "maxV": 3.6, "posMm": [-7.62, 11.5] },
+    { "id": "GPIO23", "label": "G23/MOSI", "role": "GPIO", "capabilities": ["GPIO", "PWM", "SPI_MOSI"], "maxV": 3.6, "posMm": [-10.16, 11.5] },
+
+    { "id": "VIN", "label": "VIN 5V", "role": "PWR_OUT", "voltageOut": 5.0, "posMm": [-15.24, -11.5] },
+    { "id": "GND2", "label": "GND", "role": "GND", "posMm": [-12.7, -11.5] },
+    { "id": "GPIO13", "label": "G13", "role": "GPIO", "capabilities": ["GPIO", "PWM"], "maxV": 3.6, "posMm": [-10.16, -11.5] },
+    { "id": "GPIO12", "label": "G12", "role": "GPIO", "capabilities": ["GPIO", "PWM"], "maxV": 3.6, "posMm": [-7.62, -11.5] },
+    { "id": "GPIO14", "label": "G14", "role": "GPIO", "capabilities": ["GPIO", "PWM"], "maxV": 3.6, "posMm": [-5.08, -11.5] },
+    { "id": "GPIO27", "label": "G27", "role": "GPIO", "capabilities": ["GPIO", "PWM"], "maxV": 3.6, "posMm": [-2.54, -11.5] },
+    { "id": "GPIO26", "label": "G26", "role": "GPIO", "capabilities": ["GPIO", "PWM"], "maxV": 3.6, "posMm": [0.0, -11.5] },
+    { "id": "GPIO25", "label": "G25", "role": "GPIO", "capabilities": ["GPIO", "PWM"], "maxV": 3.6, "posMm": [2.54, -11.5] },
+    { "id": "GPIO33", "label": "G33", "role": "GPIO", "capabilities": ["GPIO", "ADC", "PWM"], "maxV": 3.6, "posMm": [5.08, -11.5] },
+    { "id": "GPIO32", "label": "G32", "role": "GPIO", "capabilities": ["GPIO", "ADC", "PWM"], "maxV": 3.6, "posMm": [7.62, -11.5] }
+  ]
+}

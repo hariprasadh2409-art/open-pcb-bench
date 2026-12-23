@@ -1,0 +1,44 @@
+{
+  "id": "stm32-bluepill",
+  "name": "STM32F103C8T6 Blue Pill",
+  "subtitle": "ARM Cortex-M3 · 72 MHz · 3.3V Logic",
+  "category": "mcu",
+  "group": "mcu",
+  "logicVoltage": 3.3,
+  "dimensionsMm": [53.0, 22.8, 1.6],
+  "pcbColor": "#0c3c8a",
+  "silkscreen": {
+    "title": "STM32F103C8T6",
+    "chipLabel": "ARM CORTEX-M3",
+    "backNote": "72MHz · 64KB FLASH · SWD DEBUG"
+  },
+  "mcu": {
+    "arch": "arm-cortex-m3",
+    "clockHz": 72000000,
+    "avr8jsSupported": false
+  },
+  "hardware": [
+    { "type": "smd-ic", "label": "STM32F103", "posMm": [0, 0], "sizeMm": [8.5, 8.5, 1.5] },
+    { "type": "usb-c", "label": "MICRO-USB", "posMm": [-22, 0], "sizeMm": [7.5, 8.5, 3.0] },
+    { "type": "crystal", "label": "8 MHz", "posMm": [-11, 2], "sizeMm": [4.5, 3.0, 1.2] },
+    { "type": "tact-button", "label": "RESET", "posMm": [12, 0], "sizeMm": [4.2, 3.2, 2.0] },
+    { "type": "vreg", "label": "RT9193-33", "posMm": [-13, -5], "sizeMm": [5.5, 4.0, 1.8] }
+  ],
+  "pins": [
+    { "id": "3V3", "label": "3V3", "role": "PWR_OUT", "voltageOut": 3.3, "posMm": [20.32, 9.2] },
+    { "id": "GND1", "label": "GND", "role": "GND", "posMm": [17.78, 9.2] },
+    { "id": "5V", "label": "5V", "role": "PWR_OUT", "voltageOut": 5.0, "posMm": [15.24, 9.2] },
+    { "id": "PB6", "label": "PB6/SCL1", "role": "GPIO", "capabilities": ["GPIO", "I2C_SCL", "PWM"], "maxV": 5.0, "posMm": [7.62, 9.2] },
+    { "id": "PB7", "label": "PB7/SDA1", "role": "GPIO", "capabilities": ["GPIO", "I2C_SDA", "PWM"], "maxV": 5.0, "posMm": [5.08, 9.2] },
+    { "id": "PA9", "label": "PA9/TX1", "role": "GPIO", "capabilities": ["GPIO", "UART_TX", "PWM"], "maxV": 5.0, "posMm": [-2.54, 9.2] },
+    { "id": "PA10", "label": "PA10/RX1", "role": "GPIO", "capabilities": ["GPIO", "UART_RX", "PWM"], "maxV": 5.0, "posMm": [-5.08, 9.2] },
+
+    { "id": "PA4", "label": "PA4/CS1", "role": "GPIO", "capabilities": ["GPIO", "SPI_CS", "ADC"], "maxV": 3.6, "posMm": [-10.16, -9.2] },
+    { "id": "PA5", "label": "PA5/SCK1", "role": "GPIO", "capabilities": ["GPIO", "SPI_SCK", "ADC"], "maxV": 3.6, "posMm": [-7.62, -9.2] },
+    { "id": "PA6", "label": "PA6/MISO1", "role": "GPIO", "capabilities": ["GPIO", "SPI_MISO", "ADC"], "maxV": 3.6, "posMm": [-5.08, -9.2] },
+    { "id": "PA7", "label": "PA7/MOSI1", "role": "GPIO", "capabilities": ["GPIO", "SPI_MOSI", "ADC"], "maxV": 3.6, "posMm": [-2.54, -9.2] },
+    { "id": "PB0", "label": "PB0/PWM", "role": "GPIO", "capabilities": ["GPIO", "PWM", "ADC"], "maxV": 3.6, "posMm": [2.54, -9.2] },
+    { "id": "PB1", "label": "PB1/PWM", "role": "GPIO", "capabilities": ["GPIO", "PWM", "ADC"], "maxV": 3.6, "posMm": [5.08, -9.2] },
+    { "id": "GND2", "label": "GND", "role": "GND", "posMm": [17.78, -9.2] }
+  ]
+}

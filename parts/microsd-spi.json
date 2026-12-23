@@ -1,0 +1,31 @@
+{
+  "id": "microsd-spi",
+  "name": "MicroSD SPI Card Reader",
+  "subtitle": "FAT32 Storage · SPI Bus · 3.3–5V",
+  "category": "pcb",
+  "group": "storage",
+  "dimensionsMm": [42.0, 24.0, 1.6],
+  "pcbColor": "#0c357a",
+  "silkscreen": {
+    "title": "MICROSD SPI",
+    "chipLabel": "LVC125A LEVEL SHIFT",
+    "backNote": "CS / SCK / MOSI / MISO"
+  },
+  "peripheral": {
+    "type": "microsd",
+    "requires": ["GND", "VCC", "MISO", "MOSI", "SCK", "CS"]
+  },
+  "hardware": [
+    { "type": "sd-slot", "label": "MicroSD Cage", "posMm": [8, 0], "sizeMm": [15.0, 15.0, 2.2] },
+    { "type": "vreg", "label": "AMS1117-3.3", "posMm": [-6, -5], "sizeMm": [6.5, 4.5, 1.8] },
+    { "type": "smd-ic", "label": "74LVC125", "posMm": [-6, 4], "sizeMm": [5.5, 4.5, 1.2] }
+  ],
+  "pins": [
+    { "id": "GND", "label": "GND", "role": "GND", "posMm": [-18.5, -6.35] },
+    { "id": "VCC", "label": "VCC", "role": "PWR_IN", "voltage": [3.0, 5.5], "posMm": [-18.5, -3.81] },
+    { "id": "MISO", "label": "MISO", "role": "SPI_MISO", "maxV": 5.5, "posMm": [-18.5, -1.27] },
+    { "id": "MOSI", "label": "MOSI", "role": "SPI_MOSI", "maxV": 5.5, "posMm": [-18.5, 1.27] },
+    { "id": "SCK", "label": "SCK", "role": "SPI_SCK", "maxV": 5.5, "posMm": [-18.5, 3.81] },
+    { "id": "CS", "label": "CS", "role": "SPI_CS", "maxV": 5.5, "posMm": [-18.5, 6.35] }
+  ]
+}

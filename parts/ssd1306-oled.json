@@ -1,0 +1,28 @@
+{
+  "id": "ssd1306-oled",
+  "name": "SSD1306 I2C OLED",
+  "subtitle": "128×64 Monochrome OLED · 3.3–5V",
+  "category": "pcb",
+  "group": "display",
+  "dimensionsMm": [27.3, 27.8, 1.6],
+  "pcbColor": "#0c357a",
+  "silkscreen": {
+    "title": "0.96\" I2C OLED",
+    "chipLabel": "SSD1306",
+    "backNote": "ADDR 0x3C · 128x64 · 3.3V-5V REGULATED"
+  },
+  "peripheral": {
+    "type": "oled-i2c",
+    "requires": ["VCC", "GND", "SCL", "SDA"]
+  },
+  "hardware": [
+    { "type": "oled-screen", "label": "128x64 OLED", "posMm": [0, -1.5], "sizeMm": [24.0, 15.0, 2.2] },
+    { "type": "glass-cover", "label": "Protective Glass", "posMm": [0, -1.5], "sizeMm": [25.5, 17.5, 0.8] }
+  ],
+  "pins": [
+    { "id": "GND", "label": "GND", "role": "GND", "posMm": [-3.81, 11.4] },
+    { "id": "VCC", "label": "VCC", "role": "PWR_IN", "voltage": [3.0, 5.5], "posMm": [-1.27, 11.4] },
+    { "id": "SCL", "label": "SCL", "role": "I2C_SCL", "maxV": 5.5, "posMm": [1.27, 11.4] },
+    { "id": "SDA", "label": "SDA", "role": "I2C_SDA", "maxV": 5.5, "posMm": [3.81, 11.4] }
+  ]
+}

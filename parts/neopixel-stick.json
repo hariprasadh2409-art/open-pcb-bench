@@ -1,0 +1,26 @@
+{
+  "id": "neopixel-stick",
+  "name": "WS2812B 8-LED NeoPixel Stick",
+  "subtitle": "8× 5050 Addressable RGB · Single-Wire",
+  "category": "pcb",
+  "group": "display",
+  "dimensionsMm": [51.0, 12.0, 1.6],
+  "pcbColor": "#171922",
+  "silkscreen": {
+    "title": "WS2812B x8 STICK",
+    "chipLabel": "5050 RGB · 5V DATA",
+    "backNote": "SINGLE-WIRE 800KHZ · DOUT CHAINABLE"
+  },
+  "peripheral": {
+    "type": "neopixel",
+    "requires": ["VCC", "GND", "DIN"]
+  },
+  "hardware": [
+    { "type": "neopixel-strip", "label": "8x WS2812B", "posMm": [2, 0], "sizeMm": [40.0, 5.2, 1.8] }
+  ],
+  "pins": [
+    { "id": "GND", "label": "GND", "role": "GND", "posMm": [-22.5, -2.54] },
+    { "id": "VCC", "label": "5V", "role": "PWR_IN", "voltage": [3.5, 5.5], "posMm": [-22.5, 0.0] },
+    { "id": "DIN", "label": "DIN", "role": "DATA_GPIO", "maxV": 5.5, "posMm": [-22.5, 2.54] }
+  ]
+}

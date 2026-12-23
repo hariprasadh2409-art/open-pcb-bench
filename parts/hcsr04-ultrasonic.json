@@ -1,0 +1,28 @@
+{
+  "id": "hcsr04-ultrasonic",
+  "name": "HC-SR04 Ultrasonic Sensor",
+  "subtitle": "40 kHz Rangefinder · 2–400 cm · 5V",
+  "category": "pcb",
+  "group": "sensor",
+  "dimensionsMm": [45.0, 20.0, 1.6],
+  "pcbColor": "#0b467a",
+  "silkscreen": {
+    "title": "HC-SR04 ULTRASONIC",
+    "chipLabel": "40KHZ TX / RX",
+    "backNote": "TRIG PULSE 10US · ECHO TIMING"
+  },
+  "peripheral": {
+    "type": "ultrasonic",
+    "requires": ["VCC", "TRIG", "ECHO", "GND"]
+  },
+  "hardware": [
+    { "type": "ultrasonic", "label": "40kHz Transducers", "posMm": [0, -1.0], "sizeMm": [38.0, 16.0, 12.0] },
+    { "type": "crystal", "label": "4.0 MHz", "posMm": [0, 5.5], "sizeMm": [8.0, 3.2, 2.2] }
+  ],
+  "pins": [
+    { "id": "VCC", "label": "VCC", "role": "PWR_IN", "voltage": [4.5, 5.5], "posMm": [-3.81, 7.8] },
+    { "id": "TRIG", "label": "TRIG", "role": "SIG_IN", "maxV": 5.5, "posMm": [-1.27, 7.8] },
+    { "id": "ECHO", "label": "ECHO", "role": "DATA_GPIO", "maxV": 5.5, "posMm": [1.27, 7.8] },
+    { "id": "GND", "label": "GND", "role": "GND", "posMm": [3.81, 7.8] }
+  ]
+}

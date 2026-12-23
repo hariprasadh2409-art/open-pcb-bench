@@ -1,0 +1,26 @@
+{
+  "id": "dht22-sensor",
+  "name": "DHT22 Temp & Humidity PCB",
+  "subtitle": "AM2302 Digital Sensor · 3.3–5V",
+  "category": "pcb",
+  "group": "sensor",
+  "dimensionsMm": [28.0, 22.0, 1.6],
+  "pcbColor": "#6b1329",
+  "silkscreen": {
+    "title": "DHT22 / AM2302",
+    "chipLabel": "PULL-UP 10K",
+    "backNote": "SINGLE-WIRE DIGITAL · -40..80C · 0..100%RH"
+  },
+  "peripheral": {
+    "type": "dht22",
+    "requires": ["VCC", "GND", "DATA"]
+  },
+  "hardware": [
+    { "type": "dht-housing", "label": "AM2302 Grid", "posMm": [0, -2.5], "sizeMm": [15.1, 13.0, 7.7] }
+  ],
+  "pins": [
+    { "id": "VCC", "label": "+", "role": "PWR_IN", "voltage": [3.0, 5.5], "posMm": [-2.54, 8.6] },
+    { "id": "DATA", "label": "OUT", "role": "DATA_GPIO", "maxV": 5.5, "posMm": [0.0, 8.6] },
+    { "id": "GND", "label": "-", "role": "GND", "posMm": [2.54, 8.6] }
+  ]
+}

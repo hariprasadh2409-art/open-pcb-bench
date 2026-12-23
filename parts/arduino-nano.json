@@ -1,0 +1,48 @@
+{
+  "id": "arduino-nano",
+  "name": "Arduino Nano V3",
+  "subtitle": "ATmega328P · Compact 5V AVR · USB-C",
+  "category": "mcu",
+  "group": "mcu",
+  "logicVoltage": 5.0,
+  "dimensionsMm": [45.0, 18.0, 1.6],
+  "pcbColor": "#005a7d",
+  "silkscreen": {
+    "title": "ARDUINO NANO V3",
+    "chipLabel": "ATMEGA328P-AU",
+    "backNote": "5V AVR · 16MHz · COMPACT FORM"
+  },
+  "mcu": {
+    "arch": "avr-atmega328p",
+    "clockHz": 16000000,
+    "avr8jsSupported": true
+  },
+  "hardware": [
+    { "type": "smd-ic", "label": "ATmega328P", "posMm": [2, 0], "sizeMm": [7.5, 7.5, 1.4] },
+    { "type": "usb-c", "label": "USB-C", "posMm": [-19, 0], "sizeMm": [7.5, 9.0, 3.4] },
+    { "type": "crystal", "label": "16 MHz", "posMm": [-7, 0], "sizeMm": [4.5, 3.0, 1.2] },
+    { "type": "tact-button", "label": "RST", "posMm": [10, 0], "sizeMm": [4.0, 3.2, 2.0] },
+    { "type": "smd-led", "label": "L (D13)", "posMm": [16, -2], "sizeMm": [2.8, 1.8, 1.1], "pinBind": "D13" }
+  ],
+  "pins": [
+    { "id": "D13", "label": "D13/SCK", "role": "GPIO", "capabilities": ["GPIO", "SPI_SCK"], "maxV": 5.5, "avrPort": "B", "avrBit": 5, "posMm": [-15.24, -7.2] },
+    { "id": "3V3", "label": "3V3", "role": "PWR_OUT", "voltageOut": 3.3, "posMm": [-12.7, -7.2] },
+    { "id": "A0", "label": "A0", "role": "GPIO", "capabilities": ["GPIO", "ADC"], "maxV": 5.5, "avrPort": "C", "avrBit": 0, "posMm": [-7.62, -7.2] },
+    { "id": "A1", "label": "A1", "role": "GPIO", "capabilities": ["GPIO", "ADC"], "maxV": 5.5, "avrPort": "C", "avrBit": 1, "posMm": [-5.08, -7.2] },
+    { "id": "A4", "label": "A4/SDA", "role": "GPIO", "capabilities": ["GPIO", "ADC", "I2C_SDA"], "maxV": 5.5, "avrPort": "C", "avrBit": 4, "posMm": [2.54, -7.2] },
+    { "id": "A5", "label": "A5/SCL", "role": "GPIO", "capabilities": ["GPIO", "ADC", "I2C_SCL"], "maxV": 5.5, "avrPort": "C", "avrBit": 5, "posMm": [5.08, -7.2] },
+    { "id": "5V", "label": "5V", "role": "PWR_OUT", "voltageOut": 5.0, "posMm": [10.16, -7.2] },
+    { "id": "GND1", "label": "GND", "role": "GND", "posMm": [15.24, -7.2] },
+
+    { "id": "D12", "label": "D12/MISO", "role": "GPIO", "capabilities": ["GPIO", "SPI_MISO"], "maxV": 5.5, "avrPort": "B", "avrBit": 4, "posMm": [-15.24, 7.2] },
+    { "id": "D11", "label": "D11~/MOSI", "role": "GPIO", "capabilities": ["GPIO", "PWM", "SPI_MOSI"], "maxV": 5.5, "avrPort": "B", "avrBit": 3, "posMm": [-12.7, 7.2] },
+    { "id": "D10", "label": "D10~/CS", "role": "GPIO", "capabilities": ["GPIO", "PWM", "SPI_CS"], "maxV": 5.5, "avrPort": "B", "avrBit": 2, "posMm": [-10.16, 7.2] },
+    { "id": "D9", "label": "D9~", "role": "GPIO", "capabilities": ["GPIO", "PWM"], "maxV": 5.5, "avrPort": "B", "avrBit": 1, "posMm": [-7.62, 7.2] },
+    { "id": "D8", "label": "D8", "role": "GPIO", "capabilities": ["GPIO"], "maxV": 5.5, "avrPort": "B", "avrBit": 0, "posMm": [-5.08, 7.2] },
+    { "id": "D7", "label": "D7", "role": "GPIO", "capabilities": ["GPIO"], "maxV": 5.5, "avrPort": "D", "avrBit": 7, "posMm": [-2.54, 7.2] },
+    { "id": "D6", "label": "D6~", "role": "GPIO", "capabilities": ["GPIO", "PWM"], "maxV": 5.5, "avrPort": "D", "avrBit": 6, "posMm": [0.0, 7.2] },
+    { "id": "D5", "label": "D5~", "role": "GPIO", "capabilities": ["GPIO", "PWM"], "maxV": 5.5, "avrPort": "D", "avrBit": 5, "posMm": [2.54, 7.2] },
+    { "id": "D3", "label": "D3~", "role": "GPIO", "capabilities": ["GPIO", "PWM"], "maxV": 5.5, "avrPort": "D", "avrBit": 3, "posMm": [7.62, 7.2] },
+    { "id": "GND2", "label": "GND", "role": "GND", "posMm": [12.7, 7.2] }
+  ]
+}

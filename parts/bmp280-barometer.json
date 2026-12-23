@@ -1,0 +1,28 @@
+{
+  "id": "bmp280-barometer",
+  "name": "BMP280 Pressure & Altitude PCB",
+  "subtitle": "Bosch Barometer · I2C 0x76 · 3.3V",
+  "category": "pcb",
+  "group": "sensor",
+  "dimensionsMm": [18.0, 15.0, 1.6],
+  "pcbColor": "#631340",
+  "silkscreen": {
+    "title": "BMP280",
+    "chipLabel": "I2C BARO 3.3V",
+    "backNote": "300-1100 HPA · +/-1M ALTITUDE"
+  },
+  "peripheral": {
+    "type": "bmp280",
+    "requires": ["VCC", "GND", "SCL", "SDA"]
+  },
+  "hardware": [
+    { "type": "rf-shield", "label": "BMP280", "posMm": [0, -2.0], "sizeMm": [3.5, 3.5, 1.2] },
+    { "type": "vreg", "label": "LDO", "posMm": [4.5, -2.0], "sizeMm": [3.2, 2.2, 1.1] }
+  ],
+  "pins": [
+    { "id": "VCC", "label": "VCC", "role": "PWR_IN", "voltage": [1.8, 3.6], "posMm": [-3.81, 5.2] },
+    { "id": "GND", "label": "GND", "role": "GND", "posMm": [-1.27, 5.2] },
+    { "id": "SCL", "label": "SCL", "role": "I2C_SCL", "maxV": 3.6, "posMm": [1.27, 5.2] },
+    { "id": "SDA", "label": "SDA", "role": "I2C_SDA", "maxV": 3.6, "posMm": [3.81, 5.2] }
+  ]
+}

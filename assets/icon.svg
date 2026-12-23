@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect width="128" height="128" rx="20" fill="#031b57"/>
+  <rect x="14" y="14" width="100" height="100" rx="12" fill="none" stroke="#7ce8ff" stroke-width="4"/>
+  <rect x="38" y="38" width="52" height="52" rx="6" fill="#072c80" stroke="#38bdf8" stroke-width="3"/>
+  <text x="64" y="73" text-anchor="middle" font-family="monospace" font-weight="800" font-size="28" fill="#ffffff">HP</text>
+  <circle cx="26" cy="26" r="4" fill="#d4af37"/>
+  <circle cx="102" cy="26" r="4" fill="#d4af37"/>
+  <circle cx="26" cy="102" r="4" fill="#d4af37"/>
+  <circle cx="102" cy="102" r="4" fill="#d4af37"/>
+</svg>

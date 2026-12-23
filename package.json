@@ -1,0 +1,19 @@
+{
+  "name": "open-pcb-bench",
+  "version": "0.1.0",
+  "description": "Open-source 3D microcontroller & PCB workbench with blueprint exploded inspection, electrical netlist validation, and gated live simulation.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "avr8js": "^0.21.1",
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}

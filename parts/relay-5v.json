@@ -1,0 +1,28 @@
+{
+  "id": "relay-5v",
+  "name": "5V Relay Switch Module",
+  "subtitle": "Opto-Isolated 10A 250VAC Relay · 5V",
+  "category": "pcb",
+  "group": "actuator",
+  "dimensionsMm": [43.0, 18.0, 1.6],
+  "pcbColor": "#0b3d69",
+  "silkscreen": {
+    "title": "1CH 5V RELAY",
+    "chipLabel": "SRD-05VDC-SL-C",
+    "backNote": "COM / NO / NC · ACTIVE HIGH"
+  },
+  "peripheral": {
+    "type": "relay",
+    "requires": ["VCC", "GND", "IN"]
+  },
+  "hardware": [
+    { "type": "relay-box", "label": "5V Relay", "posMm": [2, 0], "sizeMm": [19.0, 15.0, 15.0] },
+    { "type": "smd-ic", "label": "PC817", "posMm": [-11, 2], "sizeMm": [4.5, 4.5, 2.0] },
+    { "type": "smd-led", "label": "ACT", "posMm": [-11, -4], "sizeMm": [2.8, 1.8, 1.2] }
+  ],
+  "pins": [
+    { "id": "VCC", "label": "VCC", "role": "PWR_IN", "voltage": [4.5, 5.5], "posMm": [-18.5, -2.54] },
+    { "id": "GND", "label": "GND", "role": "GND", "posMm": [-18.5, 0.0] },
+    { "id": "IN", "label": "IN", "role": "SIG_IN", "maxV": 5.5, "posMm": [-18.5, 2.54] }
+  ]
+}

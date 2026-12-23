@@ -1,0 +1,26 @@
+{
+  "id": "sg90-servo",
+  "name": "SG90 Micro Servo Module",
+  "subtitle": "50 Hz PWM Actuator · 0°–180° · 5V",
+  "category": "pcb",
+  "group": "actuator",
+  "dimensionsMm": [32.0, 22.0, 1.6],
+  "pcbColor": "#0f427a",
+  "silkscreen": {
+    "title": "SG90 SERVO DRIVE",
+    "chipLabel": "50HZ PWM · 5V",
+    "backNote": "1000-2000US PULSE · 0-180 DEG"
+  },
+  "peripheral": {
+    "type": "servo",
+    "requires": ["GND", "VCC", "PWM"]
+  },
+  "hardware": [
+    { "type": "servo-motor", "label": "SG90 Gearbox", "posMm": [2, -1.5], "sizeMm": [23.0, 12.2, 22.0] }
+  ],
+  "pins": [
+    { "id": "GND", "label": "GND", "role": "GND", "posMm": [-12.5, -2.54] },
+    { "id": "VCC", "label": "5V", "role": "PWR_IN", "voltage": [4.5, 5.5], "posMm": [-12.5, 0.0] },
+    { "id": "PWM", "label": "PWM", "role": "PWM", "maxV": 5.5, "posMm": [-12.5, 2.54] }
+  ]
+}

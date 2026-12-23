@@ -1,0 +1,28 @@
+{
+  "id": "lcd-1602-i2c",
+  "name": "1602 I2C Character LCD",
+  "subtitle": "16×2 Backlit LCD · PCF8574 I2C · 5V",
+  "category": "pcb",
+  "group": "display",
+  "dimensionsMm": [80.0, 36.0, 1.6],
+  "pcbColor": "#0c5938",
+  "silkscreen": {
+    "title": "1602A I2C LCD",
+    "chipLabel": "PCF8574T · ADDR 0x27",
+    "backNote": "16x2 CHARACTER MATRIX · CONTRAST POT"
+  },
+  "peripheral": {
+    "type": "lcd-16x2",
+    "requires": ["GND", "VCC", "SDA", "SCL"]
+  },
+  "hardware": [
+    { "type": "lcd-16x2", "label": "16x2 Backlit LCD", "posMm": [0, 0], "sizeMm": [69.0, 24.5, 6.5] },
+    { "type": "potentiometer", "label": "Contrast", "posMm": [34, -12], "sizeMm": [5, 5, 3.0] }
+  ],
+  "pins": [
+    { "id": "GND", "label": "GND", "role": "GND", "posMm": [-36.5, -3.81] },
+    { "id": "VCC", "label": "VCC", "role": "PWR_IN", "voltage": [4.5, 5.5], "posMm": [-36.5, -1.27] },
+    { "id": "SDA", "label": "SDA", "role": "I2C_SDA", "maxV": 5.5, "posMm": [-36.5, 1.27] },
+    { "id": "SCL", "label": "SCL", "role": "I2C_SCL", "maxV": 5.5, "posMm": [-36.5, 3.81] }
+  ]
+}

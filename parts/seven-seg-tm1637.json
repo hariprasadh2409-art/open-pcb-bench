@@ -1,0 +1,28 @@
+{
+  "id": "seven-seg-tm1637",
+  "name": "TM1637 7-Segment Display",
+  "subtitle": "4-Digit Red LED · 2-Wire Clock/Data",
+  "category": "pcb",
+  "group": "display",
+  "dimensionsMm": [42.0, 24.0, 1.6],
+  "pcbColor": "#0c426e",
+  "silkscreen": {
+    "title": "TM1637 4-DIGIT",
+    "chipLabel": "COMMON ANODE LED",
+    "backNote": "CLK + DIO · 3.3V-5.5V"
+  },
+  "peripheral": {
+    "type": "seven-seg",
+    "requires": ["VCC", "GND", "CLK", "DIO"]
+  },
+  "hardware": [
+    { "type": "seven-seg", "label": "4-Digit 7Seg", "posMm": [3, 0], "sizeMm": [30.0, 14.5, 7.0] },
+    { "type": "smd-ic", "label": "TM1637", "posMm": [-14, 5], "sizeMm": [5, 4, 1.2] }
+  ],
+  "pins": [
+    { "id": "CLK", "label": "CLK", "role": "SIG_IN", "maxV": 5.5, "posMm": [-18.5, -3.81] },
+    { "id": "DIO", "label": "DIO", "role": "DATA_GPIO", "maxV": 5.5, "posMm": [-18.5, -1.27] },
+    { "id": "VCC", "label": "VCC", "role": "PWR_IN", "voltage": [3.0, 5.5], "posMm": [-18.5, 1.27] },
+    { "id": "GND", "label": "GND", "role": "GND", "posMm": [-18.5, 3.81] }
+  ]
+}
